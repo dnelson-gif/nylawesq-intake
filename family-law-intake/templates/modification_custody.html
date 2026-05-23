@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Modification of Custody/Visitation — NY Law Esq.{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">← Back to petition selection</a>
+
+<div class="card">
+  <div class="card-title">Modification of Custody / Visitation Order</div>
+  <div class="notice">
+    Use this form if there is an <strong>existing</strong> custody or visitation order you want to change.
+    Please complete all fields. Your Word document will download when you click "Generate Petition."
+  </div>
+
+  <form method="POST" action="/modification-custody">
+
+    <p class="section-label">Court Information</p>
+    <div class="two-col">
+      <div class="field">
+        <label>County Where You Are Filing *</label>
+        <input type="text" name="county" placeholder="e.g. Kings, Queens, Bronx" required>
+      </div>
+      <div class="field">
+        <label>Type of Modification *</label>
+        <select name="modification_type" required>
+          <option value="custody">Custody</option>
+          <option value="visitation">Visitation</option>
+          <option value="custody and visitation">Custody &amp; Visitation</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="section-label">Your Information (Petitioner)</p>
+    <div class="two-col">
+      <div class="field">
+        <label>Full Legal Name *</label>
+        <input type="text" name="petitioner_name" required>
+      </div>
+      <div class="field">
+        <label>Date of Birth *</label>
+        <input type="date" name="petitioner_dob" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>Home Address *</label>
+      <input type="text" name="petitioner_address" placeholder="Street, City, State, ZIP" required>
+    </div>
+    <div class="three-col">
+      <div class="field"><label>Phone *</label><input type="tel" name="petitioner_phone" required></div>
+      <div class="field"><label>Email *</label><input type="email" name="petitioner_email" required></div>
+      <div class="field"><label>Occupation</label><input type="text" name="petitioner_occupation"></div>
+    </div>
+    <div class="field">
+      <label>Your Relationship to the Child(ren) *</label>
+      <select name="petitioner_relationship" required>
+        <option value="mother">Mother</option>
+        <option value="father">Father</option>
+        <option value="maternal grandmother">Maternal Grandmother</option>
+        <option value="paternal grandmother">Paternal Grandmother</option>
+        <option value="maternal grandfather">Maternal Grandfather</option>
+        <option value="paternal grandfather">Paternal Grandfather</option>
+        <option value="aunt">Aunt</option>
+        <option value="uncle">Uncle</option>
+        <option value="other relative">Other Relative</option>
+        <option value="guardian">Guardian</option>
+      </select>
+    </div>
+
+    <p class="section-label">Other Parent / Respondent</p>
+    <div class="two-col">
+      <div class="field"><label>Full Legal Name *</label><input type="text" name="respondent_name" required></div>
+      <div class="field"><label>Date of Birth <span class="note">(if known)</span></label><input type="date" name="respondent_dob"></div>
+    </div>
+    <div class="field"><label>Home Address <span class="note">(if known)</span></label><input type="text" name="respondent_address" placeholder="Street, City, State, ZIP"></div>
+    <div class="three-col">
+      <div class="field"><label>Phone <span class="note">(if known)</span></label><input type="tel" name="respondent_phone"></div>
+      <div class="field"><label>Email <span class="note">(if known)</span></label><input type="email" name="respondent_email"></div>
+      <div class="field"><label>Occupation <span class="note">(if known)</span></label><input type="text" name="respondent_occupation"></div>
+    </div>
+    <div class="field">
+      <label>Respondent's Relationship to the Child(ren) *</label>
+      <select name="respondent_relationship" required>
+        <option value="father">Father</option>
+        <option value="mother">Mother</option>
+        <option value="maternal grandmother">Maternal Grandmother</option>
+        <option value="paternal grandmother">Paternal Grandmother</option>
+        <option value="maternal grandfather">Maternal Grandfather</option>
+        <option value="paternal grandfather">Paternal Grandfather</option>
+        <option value="other relative">Other Relative</option>
+        <option value="guardian">Guardian</option>
+      </select>
+    </div>
+
+    <p class="section-label">Child(ren) Included in This Petition</p>
+    <div id="children-container">
+      <div class="child-row" id="child-row-1">
+        <h4>Child #1</h4>
+        <div class="three-col">
+          <div class="field"><label>Full Name *</label><input type="text" name="child_name" required></div>
+          <div class="field"><label>Date of Birth *</label><input type="date" name="child_dob" required></div>
+          <div class="field"><label>Gender</label>
+            <select name="child_gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Non-binary">Non-binary</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Current Address</label><input type="text" name="child_address" placeholder="Street, City, State, ZIP"></div>
+      </div>
+    </div>
+    <button type="button" id="add-child-btn" onclick="addChild()">+ Add Another Child</button>
+
+    <p class="section-label">Original Court Order</p>
+    <div class="two-col">
+      <div class="field">
+        <label>Original Court *</label>
+        <select name="original_court" required>
+          <option value="Family Court">Family Court</option>
+          <option value="Supreme Court">Supreme Court</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>County of Original Court *</label>
+        <input type="text" name="original_court_county" placeholder="e.g. Kings, Queens" required>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label>Docket / Index Number *</label>
+        <input type="text" name="original_docket" required>
+      </div>
+      <div class="field">
+        <label>Date of Original Order *</label>
+        <input type="date" name="order_date" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>Terms of the Original Order * <span class="note">What did the order require?</span></label>
+      <textarea name="order_terms" placeholder="Describe what the existing order says about custody/visitation..." required></textarea>
+    </div>
+
+    <p class="section-label">Basis for Modification</p>
+    <div class="field">
+      <label>Change of Circumstances * <span class="note">Describe what has changed since the order was entered</span></label>
+      <textarea name="change_of_circumstances" placeholder="e.g. Petitioner relocated, child's needs have changed, Respondent's circumstances changed..." required></textarea>
+    </div>
+    <div class="field">
+      <label>Requested Modification * <span class="note">What are you asking the court to change?</span></label>
+      <textarea name="modification_requested" placeholder="e.g. Award Petitioner sole legal and physical custody; modify visitation schedule to..." required></textarea>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit">Generate Petition →</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

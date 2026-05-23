@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Child Support Petition — NY Law Esq.{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">← Back to petition selection</a>
+
+<div class="card">
+  <div class="card-title">Child Support Petition</div>
+  <div class="notice">
+    Social Security numbers are required for child support proceedings and will be filed on a separate
+    confidential Personal Information Form with the court.
+  </div>
+
+  <form method="POST" action="/child-support">
+
+    <p class="section-label">Court Information</p>
+    <div class="field">
+      <label>County Where You Are Filing *</label>
+      <input type="text" name="county" placeholder="e.g. Kings, Queens, Bronx" required>
+    </div>
+
+    <p class="section-label">Your Information (Petitioner)</p>
+    <div class="two-col">
+      <div class="field"><label>Full Legal Name *</label><input type="text" name="petitioner_name" required></div>
+      <div class="field"><label>Date of Birth *</label><input type="date" name="petitioner_dob" required></div>
+    </div>
+    <div class="field"><label>Home Address *</label><input type="text" name="petitioner_address" placeholder="Street, City, State, ZIP" required></div>
+    <div class="three-col">
+      <div class="field"><label>Phone *</label><input type="tel" name="petitioner_phone" required></div>
+      <div class="field"><label>Email *</label><input type="email" name="petitioner_email" required></div>
+      <div class="field"><label>Occupation</label><input type="text" name="petitioner_occupation"></div>
+    </div>
+    <div class="field">
+      <label>Social Security Number * <span class="note">(confidential — filed separately)</span></label>
+      <input type="text" name="petitioner_ssn" placeholder="XXX-XX-XXXX" required>
+    </div>
+    <div class="field">
+      <label>Your Relationship to the Child(ren) *</label>
+      <select name="petitioner_relationship" required>
+        <option value="mother">Mother</option>
+        <option value="father">Father</option>
+        <option value="maternal grandmother">Maternal Grandmother</option>
+        <option value="paternal grandmother">Paternal Grandmother</option>
+        <option value="guardian">Guardian</option>
+        <option value="other relative">Other Relative</option>
+      </select>
+    </div>
+
+    <p class="section-label">Other Parent / Respondent</p>
+    <div class="two-col">
+      <div class="field"><label>Full Legal Name *</label><input type="text" name="respondent_name" required></div>
+      <div class="field"><label>Date of Birth <span class="note">(if known)</span></label><input type="date" name="respondent_dob"></div>
+    </div>
+    <div class="field"><label>Home Address <span class="note">(if known)</span></label><input type="text" name="respondent_address" placeholder="Street, City, State, ZIP"></div>
+    <div class="three-col">
+      <div class="field"><label>Phone <span class="note">(if known)</span></label><input type="tel" name="respondent_phone"></div>
+      <div class="field"><label>Email <span class="note">(if known)</span></label><input type="email" name="respondent_email"></div>
+      <div class="field"><label>Occupation <span class="note">(if known)</span></label><input type="text" name="respondent_occupation"></div>
+    </div>
+    <div class="field">
+      <label>Respondent's Social Security Number <span class="note">(if known — confidential)</span></label>
+      <input type="text" name="respondent_ssn" placeholder="XXX-XX-XXXX">
+    </div>
+    <div class="field">
+      <label>Respondent's Relationship to the Child(ren) *</label>
+      <select name="respondent_relationship" required>
+        <option value="father">Father</option>
+        <option value="mother">Mother</option>
+        <option value="other relative">Other Relative</option>
+        <option value="guardian">Guardian</option>
+      </select>
+    </div>
+
+    <p class="section-label">Child(ren) Included in This Petition</p>
+    <div id="children-container">
+      <div class="child-row" id="child-row-1">
+        <h4>Child #1</h4>
+        <div class="three-col">
+          <div class="field"><label>Full Name *</label><input type="text" name="child_name" required></div>
+          <div class="field"><label>Date of Birth *</label><input type="date" name="child_dob" required></div>
+          <div class="field"><label>Gender</label>
+            <select name="child_gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Non-binary">Non-binary</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label>Current Address</label><input type="text" name="child_address" placeholder="Street, City, State, ZIP"></div>
+          <div class="field"><label>Child's SSN <span class="note">(confidential)</span></label><input type="text" name="child_ssn" placeholder="XXX-XX-XXXX"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="add-child-btn" onclick="addChild()">+ Add Another Child</button>
+
+    <p class="section-label">Paternity &amp; Support Details</p>
+    <div class="field">
+      <label>How Has Paternity Been Established? *</label>
+      <select name="paternity_established" required id="paternity-select" onchange="handlePaternity(this)">
+        <option value="The father is named on the child's birth certificate. A true copy of the birth certificate is attached.">Named on birth certificate</option>
+        <option value="An order of filiation was entered establishing paternity. A true copy is attached.">Order of filiation</option>
+        <option value="An acknowledgment of parentage was signed. A true copy is attached.">Acknowledgment of parentage</option>
+        <option value="Respondent and Petitioner were married at the time of the child's birth.">Married at time of birth</option>
+        <option value="Paternity has not yet been legally established.">Not yet established</option>
+        <option value="other">Other (specify)</option>
+      </select>
+    </div>
+    <div class="field conditional" id="paternity-other">
+      <label>Describe how paternity was established</label>
+      <input type="text" name="paternity_established_other">
+    </div>
+
+    <div class="field">
+      <label>Is Respondent's Employer Known? *</label>
+      <div class="radio-group">
+        <label><input type="radio" name="employer_known" value="no" checked onchange="toggleEmployer(this)"> No / Unknown</label>
+        <label><input type="radio" name="employer_known" value="yes" onchange="toggleEmployer(this)"> Yes</label>
+      </div>
+    </div>
+    <div class="field conditional" id="employer-details">
+      <label>Employer Name &amp; Address</label>
+      <input type="text" name="employer_info" placeholder="Employer name, address">
+    </div>
+
+    <div class="field">
+      <label>Apply for IV-D Child Support Services? * <span class="note">(Support Collection Unit)</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="iv_d_apply" value="yes" checked> Yes, apply for services</label>
+        <label><input type="radio" name="iv_d_apply" value="no"> No, I do not wish to apply</label>
+        <label><input type="radio" name="iv_d_apply" value="already"> Already applied</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Request Health Insurance Coverage for the Child(ren)? *</label>
+      <div class="radio-group">
+        <label><input type="radio" name="health_insurance" value="yes" checked> Yes</label>
+        <label><input type="radio" name="health_insurance" value="no"> No</label>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit">Generate Petition →</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function handlePaternity(sel) {
+  const other = document.getElementById('paternity-other');
+  other.style.display = sel.value === 'other' ? 'block' : 'none';
+}
+function toggleEmployer(radio) {
+  const el = document.getElementById('employer-details');
+  if (el) el.style.display = radio.value === 'yes' && radio.checked ? 'block' : 'none';
+}
+document.querySelectorAll('[name="employer_known"]').forEach(r => r.addEventListener('change', () => toggleEmployer(r)));
+</script>
+{% endblock %}

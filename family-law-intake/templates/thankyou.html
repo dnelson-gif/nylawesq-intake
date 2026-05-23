@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Submission Received — NY Law Esq.{% endblock %}
+
+{% block content %}
+<style>
+  .ty-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 16px rgba(0,0,0,.1);
+    padding: 56px 48px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .ty-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+  }
+  .ty-title {
+    font-size: 1.6rem;
+    color: #1a2a4a;
+    margin-bottom: 14px;
+  }
+  .ty-body {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .ty-detail {
+    background: #f5f4f0;
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: .9rem;
+    color: #444;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+  .ty-detail strong { color: #1a2a4a; }
+  .ty-back {
+    display: inline-block;
+    padding: 12px 36px;
+    background: #1a2a4a;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: .95rem;
+    transition: background .2s;
+  }
+  .ty-back:hover { background: #253f6e; }
+  .ty-firm {
+    margin-top: 40px;
+    color: #aaa;
+    font-size: .82rem;
+  }
+</style>
+
+<div class="ty-card">
+  <div class="ty-icon">✅</div>
+  <h1 class="ty-title">Your information has been submitted!</h1>
+  <p class="ty-body">
+    Thank you, <strong>{{ client_name }}</strong>. Your attorney has received your completed
+    petition and will be in touch with next steps.
+  </p>
+
+  <div class="ty-detail">
+    <strong>What was submitted:</strong><br>
+    {{ petition_type }}<br><br>
+    <strong>Sent to:</strong><br>
+    Dawud A. Nelson, Esq. &mdash; NY Law Esq.<br><br>
+    <strong>Next steps:</strong><br>
+    Your attorney will review the petition, make any necessary adjustments, and contact you
+    to discuss filing. Please do not re-submit this form.
+  </div>
+
+  <a href="/" class="ty-back">Submit Another Petition</a>
+
+  <div class="ty-firm">
+    NY Law Esq. &bull; 41 Madison Avenue, 31st Floor, New York, NY 10010<br>
+    (347) 674-4578 &bull; dawud@nylawesq.com
+  </div>
+</div>
+{% endblock %}

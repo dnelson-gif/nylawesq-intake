@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}NY Law Esq. — Select Petition{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center;color:#1a2a4a;margin-bottom:8px;font-size:1.5rem;">Client Intake Portal</h2>
+<p style="text-align:center;color:#666;margin-bottom:32px;font-size:.95rem;">
+  Select the type of petition you need to file. Your answers will generate a completed Word document.
+</p>
+
+<style>
+  .petition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 600px) { .petition-grid { grid-template-columns: 1fr; } }
+
+  .petition-card {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    padding: 26px 28px;
+    text-decoration: none;
+    color: #222;
+    border: 2px solid transparent;
+    transition: border-color .2s, box-shadow .2s;
+    display: block;
+  }
+  .petition-card:hover {
+    border-color: #c8a96e;
+    box-shadow: 0 4px 18px rgba(0,0,0,.13);
+  }
+  .petition-card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .petition-card .title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1a2a4a;
+    margin-bottom: 6px;
+  }
+  .petition-card .desc {
+    font-size: .83rem;
+    color: #666;
+    line-height: 1.5;
+  }
+  .petition-card .form-ref {
+    font-size: .75rem;
+    color: #aaa;
+    margin-top: 10px;
+  }
+</style>
+
+<div class="petition-grid">
+  <a href="/custody" class="petition-card">
+    <div class="icon">👨‍👧‍👦</div>
+    <div class="title">Custody / Visitation Petition</div>
+    <div class="desc">Initial petition to establish custody or visitation rights for a child.</div>
+    <div class="form-ref">Court Form: General Form GF-17</div>
+  </a>
+
+  <a href="/modification-custody" class="petition-card">
+    <div class="icon">✏️</div>
+    <div class="title">Modification of Custody / Visitation Order</div>
+    <div class="desc">Petition to change an existing custody or visitation order due to a change in circumstances.</div>
+    <div class="form-ref">Court Form: General Form GF-40</div>
+  </a>
+
+  <a href="/enforcement-custody" class="petition-card">
+    <div class="icon">⚖️</div>
+    <div class="title">Enforcement of Custody / Visitation Order</div>
+    <div class="desc">Petition to enforce a custody or visitation order that the other party has violated.</div>
+    <div class="form-ref">Court Form: General Form GF-41</div>
+  </a>
+
+  <a href="/child-support" class="petition-card">
+    <div class="icon">💰</div>
+    <div class="title">Child Support Petition</div>
+    <div class="desc">Initial petition to establish a child support order.</div>
+    <div class="form-ref">Court Form: Form 4-3</div>
+  </a>
+
+  <a href="/modification-support" class="petition-card">
+    <div class="icon">📋</div>
+    <div class="title">Modification of Child Support Order</div>
+    <div class="desc">Petition to modify an existing child support order.</div>
+    <div class="form-ref">Court Form: Form 4-11</div>
+  </a>
+
+  <a href="/financial-disclosure" class="petition-card">
+    <div class="icon">📊</div>
+    <div class="title">Financial Disclosure Affirmation</div>
+    <div class="desc">Required financial disclosure statement for child support proceedings.</div>
+    <div class="form-ref">Court Form: Form 4-17</div>
+  </a>
+</div>
+
+<p style="text-align:center;color:#aaa;font-size:.8rem;margin-top:36px;">
+  All information is confidential and protected by attorney-client privilege.
+  <br>NY Law Esq. &bull; 41 Madison Avenue, 31st Floor, New York, NY 10010 &bull; (347) 674-4578
+</p>
+{% endblock %}

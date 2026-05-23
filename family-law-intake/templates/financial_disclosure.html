@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Financial Disclosure Affirmation — NY Law Esq.{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">← Back to petition selection</a>
+
+<div class="card">
+  <div class="card-title">Financial Disclosure Affirmation (Form 4-17)</div>
+  <div class="notice">
+    This form collects detailed financial information required for child support proceedings.
+    Fill in what applies to you; leave blank what does not apply. Remember to attach your pay stubs,
+    last 2 years of tax returns, and W-2s when you file.
+  </div>
+
+  <form method="POST" action="/financial-disclosure">
+
+    <p class="section-label">Court Information</p>
+    <div class="two-col">
+      <div class="field">
+        <label>County *</label>
+        <input type="text" name="county" placeholder="e.g. Kings, Queens, Bronx" required>
+      </div>
+      <div class="field">
+        <label>Your Role in This Case *</label>
+        <select name="party_role" required>
+          <option value="Petitioner">Petitioner</option>
+          <option value="Respondent">Respondent</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="section-label">Your Information</p>
+    <div class="two-col">
+      <div class="field"><label>Full Legal Name *</label><input type="text" name="petitioner_name" required></div>
+      <div class="field"><label>Date of Birth *</label><input type="date" name="petitioner_dob" required></div>
+    </div>
+    <div class="field"><label>Home Address *</label><input type="text" name="petitioner_address" placeholder="Street, City, State, ZIP" required></div>
+    <div class="three-col">
+      <div class="field"><label>Phone *</label><input type="tel" name="petitioner_phone" required></div>
+      <div class="field"><label>Email *</label><input type="email" name="petitioner_email" required></div>
+      <div class="field"><label>Occupation *</label><input type="text" name="petitioner_occupation" required></div>
+    </div>
+
+    <p class="section-label">Other Party (Respondent)</p>
+    <div class="two-col">
+      <div class="field"><label>Full Legal Name *</label><input type="text" name="respondent_name" required></div>
+      <div class="field"><label>Date of Birth <span class="note">(if known)</span></label><input type="date" name="respondent_dob"></div>
+    </div>
+
+    <p class="section-label">Section I — Employment &amp; Wage Income</p>
+    <div class="two-col">
+      <div class="field"><label>Employer Name</label><input type="text" name="employer_name"></div>
+      <div class="field"><label>Employer Address</label><input type="text" name="employer_address"></div>
+    </div>
+    <div class="three-col">
+      <div class="field"><label>Gross Annual Income</label><input type="text" name="gross_income" placeholder="$"></div>
+      <div class="field"><label>Federal Tax Withheld (annual)</label><input type="text" name="federal_tax" placeholder="$"></div>
+      <div class="field"><label>NY State Tax Withheld (annual)</label><input type="text" name="state_tax" placeholder="$"></div>
+    </div>
+    <div class="three-col">
+      <div class="field"><label>NYC / Yonkers Tax Withheld</label><input type="text" name="nyc_tax" placeholder="$"></div>
+      <div class="field"><label>Other Payroll Deductions <span class="note">(health ins., 401k, etc.)</span></label><input type="text" name="other_deductions" placeholder="describe and $"></div>
+      <div class="field"></div>
+    </div>
+    <div class="two-col">
+      <div class="field"><label>Total Members in Your Household</label><input type="text" name="household_size" placeholder="Number"></div>
+      <div class="field"><label>Number of Dependents</label><input type="text" name="num_dependents" placeholder="Number"></div>
+    </div>
+    <div class="field"><label>Income of Other Household Members <span class="note">(annual, if any)</span></label><input type="text" name="other_household_income" placeholder="$ per year"></div>
+
+    <p class="section-label">Self-Employment Income <span class="note">(if applicable)</span></p>
+    <div class="field">
+      <label>Describe and Amount</label>
+      <textarea name="self_employment_income" placeholder="Describe business and net annual income (attach most recent tax returns)..."></textarea>
+    </div>
+
+    <p class="section-label">Interest &amp; Dividend Income <span class="note">(if applicable)</span></p>
+    <div class="field">
+      <label>Annual Amount &amp; Source</label>
+      <input type="text" name="interest_income" placeholder="$ per year from: (bank interest, dividends, etc.)">
+    </div>
+
+    <p class="section-label">Other Income / Benefits <span class="note">(enter annual amounts; leave blank if none)</span></p>
+    <div class="three-col">
+      <div class="field"><label>Workers Compensation</label><input type="text" name="workers_comp" placeholder="$ per"></div>
+      <div class="field"><label>Disability Benefits</label><input type="text" name="disability" placeholder="$ per"></div>
+      <div class="field"><label>Unemployment Insurance</label><input type="text" name="unemployment" placeholder="$ per"></div>
+    </div>
+    <div class="three-col">
+      <div class="field"><label>Social Security Benefits</label><input type="text" name="social_security" placeholder="$ per"></div>
+      <div class="field"><label>Veterans Benefits</label><input type="text" name="veterans_benefits" placeholder="$ per"></div>
+      <div class="field"><label>Pension / Retirement</label><input type="text" name="pension" placeholder="$ per"></div>
+    </div>
+    <div class="three-col">
+      <div class="field"><label>SSI</label><input type="text" name="ssi" placeholder="$ per"></div>
+      <div class="field"><label>Public Assistance</label><input type="text" name="public_assistance" placeholder="$ per"></div>
+      <div class="field"><label>SNAP (Food Stamps)</label><input type="text" name="snap" placeholder="$ per"></div>
+    </div>
+
+    <p class="section-label">Section II — Assets</p>
+    <div class="field">
+      <label>Real Property <span class="note">(address, estimated value, outstanding mortgage)</span></label>
+      <input type="text" name="real_property" placeholder="e.g. 123 Main St, Brooklyn (value: $400,000, mortgage: $200,000)">
+    </div>
+    <div class="field">
+      <label>Vehicles <span class="note">(make, model, year, value)</span></label>
+      <input type="text" name="vehicles" placeholder="e.g. 2019 Toyota Camry, value: $18,000">
+    </div>
+    <div class="field">
+      <label>Bank / Savings Accounts <span class="note">(institution and approximate balance)</span></label>
+      <input type="text" name="bank_accounts" placeholder="e.g. Chase checking: $5,000; Chase savings: $12,000">
+    </div>
+    <div class="field">
+      <label>Other Assets <span class="note">(stocks, crypto, bonds, valuables, etc.)</span></label>
+      <input type="text" name="other_assets" placeholder="e.g. Robinhood portfolio: $8,000; jewelry: $2,000">
+    </div>
+    <div class="field">
+      <label>IRA / 401k / Deferred Compensation</label>
+      <input type="text" name="ira_401k" placeholder="e.g. Fidelity 401k: $45,000">
+    </div>
+
+    <p class="section-label">Section III — Deductions from Income</p>
+    <div class="field">
+      <label>Unreimbursed Employee Business Expenses</label>
+      <input type="text" name="bus_expenses" placeholder="$ per year">
+    </div>
+    <div class="field">
+      <label>Maintenance Paid to Spouse (not a party to this action)</label>
+      <input type="text" name="maintenance_paid" placeholder="$ per (attach copy of court order)">
+    </div>
+    <div class="field">
+      <label>Child Support Paid for Non-Subject Children</label>
+      <input type="text" name="other_child_support" placeholder="$ per (attach copy of court order)">
+    </div>
+    <div class="field">
+      <label>Social Security / Medicare (FICA) Taxes Paid</label>
+      <input type="text" name="fica" placeholder="$ per year">
+    </div>
+
+    <p class="section-label">Section IV — Health &amp; Life Insurance</p>
+    <div class="field">
+      <label>Health Insurance Available for Child(ren)? <span class="note">(carrier, plan type)</span></label>
+      <input type="text" name="health_insurance_available" placeholder="e.g. Aetna PPO through employer">
+    </div>
+    <div class="field">
+      <label>Cost to Add Child(ren) to Health Plan</label>
+      <input type="text" name="health_insurance_cost" placeholder="$ per month / per year">
+    </div>
+    <div class="field">
+      <label>Life / Accident Insurance Policies</label>
+      <input type="text" name="life_insurance" placeholder="e.g. MetLife term life $500,000 policy; premium $80/month">
+    </div>
+
+    <div class="submit-row">
+      <button type="submit">Generate Financial Disclosure →</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
